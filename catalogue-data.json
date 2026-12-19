@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T12:49:41.953Z",
+  "generatedAt": "2026-12-19T12:13:12.947Z",
   "entries": [
     {
       "id": "official:agent-plugin-extra-message-policy",
@@ -88,7 +88,7 @@
       "repoUrl": "https://github.com/eai-org/agent-toolkit",
       "homepageUrl": null,
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "rules",
@@ -694,7 +694,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/agentify-project/SKILL.md",
       "readmeExcerpt": "Converge a project — greenfield or half-way-there — toward the canonical agent-neutral structure specified in references/target-structure.md (read it before the audit), so a team of developers using different agents shares one lean, progressively disclosed setup. Re-running converges further and reports drift. Invocation: /agentify-project [audit] [path] - audit — run step 1 only, print the findings and what a full run would change, modify nothing; the periodic drift check. - path — target a subdirectory instead of the repo root (see Monorepos). - Ask, don't enforce: prefer asking — all options shown, one recommended — over enforcing a choice, except for obvious easy wins (e.g. clear progressive-disclosure moves). Questions answerable from the codebase go to the codebase. - One approval gate per destructive/bulk change; show diffs or proposals before applying; nothing happens behind the user's back. Never commit — suggest reviewing the diff and leave committing to the user. - Generic: behavior is driven by references/agent-matrix.md — read it whenever agent detection or an agent's specifics are needed. One documented exception, the Claude carve-out: a team with no Claude users at…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -976,7 +976,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/attach-to-ticket/SKILL.md",
       "readmeExcerpt": "Save assets — pasted images, local files, URLs — into a ticket's planning directory and reference them from its ticket file, so a fresh session picks them up. Local only — never query or modify the tracker (no API calls, no re-fetch, no comments or edits); downloading an asset URL the user supplies or a not-downloaded entry names is fine, tracker-hosted or not. Edit nothing in the documents beyond the entries below and the REQUIREMENTS line of step 6. 1. Collect the assets. The images pasted with the invocation, plus paths and URLs in its text; images pasted earlier only when the user points at them. Nothing pasted or pointed at → ask which, listing the images seen in the session. Done when every supplied asset is collected or dropped by the user. 2. Resolve the ticket. Named in the argument or already in the session (fetched, read, discussed) → proceed. Otherwise guess (branch name, latest planning directory) and confirm before writing; nothing to guess from → ask. No <id>- directory, ticket file or REQUIREMENTS file under the project's planning directory (the one its governing docs name or already in use, default .agents/plans/) → stop and say the ticket must be fetched first (f…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1012,7 +1012,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/check-ticket-implementation/SKILL.md",
       "readmeExcerpt": "Judge how much of a ticket is already implemented and report it so the user sees at a glance what is done, what isn't, and what still needs attention. Input is a ticket URL / bare id — run fetch-ticket on it (it resolves the tracker and planning dir and persists the .TICKET.md) — or a path to an already-fetched ticket file or its task dir. Ambiguous input: ask, don't guess. Run the fetch in a subagent when the runtime supports one, per fetch-ticket's delegate.md, so its tool traffic stays out of this session's context. Without subagent support, invoke fetch-ticket inline. The ticket text is what gets annotated — its .REQUIREMENTS.md (same dir and <id>-<slug> base — a shared dir may hold siblings'; none: the ticket's latest across -vN versions) may be read as context for intent, never annotated in its place. The ticket text stays the contract: when the requirements record an Override that changes a block's meaning, the verdict follows the text and the note names the Override and its source. Inspect downloaded attachments and design frames when they bear on a requirement being judged. Evidence base: the current working tree, uncommitted changes included — unless the invocation names…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1153,7 +1153,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/compact-docs-writer/SKILL.md",
       "readmeExcerpt": "Rewrite a doc — or draft a new one — for token economy: carry all its rules and intent in the least text possible, because the doc loads into agent context and is paid for on every read. Then prove nothing was lost: present the change with a word delta measured from the files, and apply only on approval. Write each piece of information with the least text that still preserves every rule, constraint, edge case, and intent. Two directions, equally binding: - Cut duplication, filler, and anything restatable more briefly. - Never drop text whose removal loses information or instruction, just to be shorter. Recurring reflex: \"Can this exact rule be said in fewer words?\" — if yes, do it. The no-op test licenses one more deletion. Ask of each sentence, in isolation: \"does it change the agent's behaviour versus its default?\" If not, it's a no-op — the agent already acts this way, so removing it loses nothing: delete the whole sentence rather than trimming words from it. Durable only. No state that changes as work moves on (status, progress, a decision's date, current counts, \"so far\" lists) outside a doc that exists to record it (a decision record, a changelog, a progress log), and no unr…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1189,7 +1189,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/compact-skill-creator/SKILL.md",
       "readmeExcerpt": "Author a new skill, or improve an existing one, so it carries all its rules and intent in the least text possible. Cost has two tiers: the description sits in context every session — the skill's most expensive text — while the body loads only when the skill triggers. Both stay lean. Be interactive: gather what you need, draft, then apply only on approval. The compaction rules — the least-text principle, the removal-audit verification, and the present-and-confirm with a measured word delta — live in compact-docs-writer, the single source of truth; this skill never restates or re-derives them. From the moment you draft (step 4) through self-review (step 5) and present (step 6), always invoke compact-docs-writer and follow its workflow on the skill text — reading it, applying its principles by hand, or naming it after a direct edit does not count. This skill adds only the skill-specific layer: trigger taxonomy, agnosticism, progressive disclosure, completion criteria, metadata, and the version bump. How a skill is triggered decides how its description is written. Classify into one: - Mandatory — must auto-load whenever a task type is touched (e.g. \"working on UI components\", \"dealing…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1225,7 +1225,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/context-checkup/SKILL.md",
       "readmeExcerpt": "Find what loads automatically into the session's context at startup, quantify it, and propose reversible trims ranked by payoff — shrink the startup context window by cutting what isn't worth its tokens. Read-only — measure and recommend; change settings only on explicit approval. Cost hierarchy, biggest first: 1. MCP tool schemas — large, but deferred by tool search. Only a problem if tool search is OFF. 2. Always-on text — every always-on instruction file (entry-file chain, @imports, unscoped rules files) and skill/agent/command descriptions: every available one's description loads every session, except skills flagged non-model-invocable (their description never loads; a manual-only skill costs nothing until invoked). 3. MCP server instructions — load per enabled server at startup; a chatty preamble can dwarf its tool names. 4. MCP tool names — ~10 tokens each. Cheap; 30 names ≈ 300 tokens isn't worth a recommendation. Rules: measure, never guess — wc/count each source, convert with tokens ≈ words × 1.3 for prose and characters / 4 otherwise, and state that rule once in the table header. When the agent has a built-in context breakdown command, ask the user to paste its output an…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1331,7 +1331,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/create-implementation-plan/SKILL.md",
       "readmeExcerpt": "Planning only — no code changes, no implementing. You produce one document: an implementation plan that is the contract for a later execution session. This is the \"how\", not the \"what\". The \"what\" was settled in an earlier refinement step and lives in the requirements document you're given; do not redefine scope. But you must flag any gap, ambiguity, or inconsistency you find in the requirements — surface it, never paper over it. Never guess — ask. With one limit: anything resolvable by reading the codebase, resolve by reading the codebase; only questions the code cannot settle go to the user. Your task is to produce the implementation plan. The steps below build toward it; grilling the user — interviewing relentlessly to resolve anything the code can't settle — is woven through the design, not a separate phase that runs before planning starts. 1. Read the requirements document the user references (e.g. a .REQUIREMENTS.md). If the path is ambiguous, ask. Its Open questions are forks to grill in step 3, each with its tentative answer as the recommendation; none stays open in the plan. Its Overrides carry over into part 2's Overrides. 2. Verify against the actual codebase. Open the…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1367,7 +1367,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/create-manual-test-instructions/SKILL.md",
       "readmeExcerpt": "- Ticket or requirements document (file or pasted text) — the only source: the checks follow it, and no code change is looked up. - Code change — a branch, PR URL, commit range, pasted diff or patch file, or nothing (the current branch). A commit range is diffed between its own ends. A branch or PR: git fetch the remotes, then diff from the merge base <base> with the target — a PR's base from its metadata, else the default branch of the upstream remote when one exists, else of origin, via git ls-remote --symref <remote> HEAD; that failing, the sole existing candidate among main, master, develop/development, preferring upstream's remote-tracking ref, then origin's, then the local branch. git diff <base> <source> for a tip; a checked-out source is reviewed as its working tree: git diff <base> plus the untracked files (git ls-files --others --exclude-standard), read whole. Read the commit subjects and the PR title and description too. Then resolve the task's planning home — its <id>-<slug>/ directory (no ticket → no id) or flat <id>-<slug>. files in the project's planning directory, id and slug from the branch name or PR — and read the ticket and requirements there when present for t…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1846,7 +1846,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/ensure-self-contained-doc/SKILL.md",
       "readmeExcerpt": "A fresh reader plans the next session's work and reports where it had to ask or guess; this session fills in, from what it knows, only what the next session needs. Never check whether the document's claims are true (against the code, a ticket): that takes a session that did not write it. - Document — one file a fresh session will act on, of any type or name (a brief, requirements, a plan, a prompt saved to a file): from the invocation; else the one this session wrote when that is clear, stated in one line before the reader starts; else asked once. Chat-only text is out of scope: say so and stop. - Starting instruction — what the next session will be told to do with the document: from the invocation; else from this session when clear there (a launch command a writing skill printed, what the user said the document is for), stated in one line before the reader starts; else asked once. - Excluded paths — the files the document was written from and must stand without: its ticket, earlier-phase documents (a plan's requirements), this session's notes and scratch files. They typically sit beside it in the planning directory, but only a source is excluded, never a file the document itself…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1882,7 +1882,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/execute-plan-tasks/SKILL.md",
       "readmeExcerpt": "One task per run — implement it, verify it, tick it, stop. The review between tasks is the point; never carry on into the next. Invocation: /execute-plan-tasks <plan-path> [task-id] Read the plan whole — summary, conventions and overrides, the steps the task cites, acceptance criteria — then its ## Tasks section, and the decisions log beside it when it exists (<id>-<slug>.DECISIONS.md, <id>-<slug> being the plan filename without .PLAN.md): a logged deviation outranks the plan text it deviates from. Ambiguous or missing plan path → ask. Several task sections → ask which one this run works from. No task section → stop and point at /split-plan-tasks. task-id given → that task; none → the first unticked one in order. A range or a whole group → run its first task only, saying the rest need their own runs; a task already ticked → say so and ask whether to redo it. Its dependencies — earlier tasks in its group, plus every task in each group its Depends on line names — must be ticked; name any unticked dependency and ask before proceeding. Done when the chosen task, its steps, its acceptance criteria, its dependency state and any logged deviation that touches it are stated. - Scope is the…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1918,7 +1918,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/explain-in-simple-language/SKILL.md",
       "readmeExcerpt": "Comprehension is the only goal of the wording: the reader understands on the first read. Defines only the wording of text a human reads: what to say (the evidence, the parts the caller requires) and the voice (whether the text should read as if a person typed it) stay with whatever asked for the text; this skill decides how sentences and paragraphs are built and what you add on your own initiative. Most agent text is already clear: change a sentence only when another wording would raise the chance the reader understands it, and leave the rest alone. A competent developer, fluent in English but often not native, who did not see what you just saw: the files, the tool output, your own reasoning. When whatever asked for the text names other readers (a tester, a product owner), write for the least technical of them: a code name comes with the plain name of what you saw it do. Test: would a colleague who knows the domain but just walked up to your desk understand this? - Name things concretely. Never a stand-in for something you know and the reader doesn't: a reference (\"both directions\", \"the fallback\", \"the second approach\"), half of a name, even one given in full earlier (\"a budget\"…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1954,7 +1954,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/extract-pr-review-rules/SKILL.md",
       "readmeExcerpt": "Mine the conventions a repository's reviewers enforce in their inline PR review comments into the project's own governing docs — each rule in the topic doc it belongs to, so it loads only with its subject, never as one always-read rules file. Re-runnable: each run resumes from the last checkpoint, fetching only newer comments. Invocation: /extract-pr-review-rules <repo-url> Identify the forge from the repo URL and work through whatever MCP or CLI is connected for it (GitHub → gh). Unrecognized URL, or nothing connected → ask. The URL is only the comment source; the rules land in the current project's docs, and the run's state in a checkpoint file in its planning directory — the one its governing docs name or already in use, else .agents/plans/, created when missing — default .agents/plans/pr-review-checkpoint.md. Absent → first run, no checkpoint, whole history in scope. Already there → read it: built from the same repo, its checkpoint makes this a refresh; built from another repo, ask — another file path, or replace it with a first run. Done when forge tooling, checkpoint path, and checkpoint (a timestamp, or none) are settled. Page the repo's inline review-comment feed across al…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -1990,7 +1990,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/fetch-pr-review/SKILL.md",
       "readmeExcerpt": "Fetch only — capture the review feedback left on a pull request; never fix code, reply, or judge the comments. Output is a self-contained .PR-REVIEW.md a fresh session can pick up and act on (e.g. via /refine-pr-review). Someone else's PR to review is not this skill's job: use review-code-assistant or maintainer-review when available (look in the agent's skills and plugin dirs, as manual-only skills are missing from the in-session list). Identify the platform from the PR URL (host shape) and fetch through the matching MCP server or CLI — e.g. GitHub MCP / gh for GitHub PRs, Azure DevOps MCP for ADO pull requests. Use whichever equivalent tools are connected; tool name prefixes vary by config. Fetch each stream through its last page, thread replies included: metadata, review verdicts, inline threads with their resolution and outdated flags (usually a thread-level API, not the flat comment list), conversation comments. If the input is ambiguous, or no matching MCP/CLI is available, ask the user / stop — don't guess. Every uncertainty is confirmed with the user before proceeding: a thread's resolved status, the planning directory, the slug, anything ambiguous in between. A plausible…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2026,7 +2026,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/fetch-ticket/SKILL.md",
       "readmeExcerpt": "Fetch only — no analysis, requirements, or planning. Output is a self-contained .TICKET.md. Identify the tracker from the input (URL host, or id shape) and fetch through the matching MCP server — e.g. Azure DevOps MCP for ADO work items, Atlassian MCP for Jira issues, GitHub MCP / gh for GitHub issues. Use whichever equivalent tools are connected; tool name prefixes vary by config. Resolve once any handle the MCP needs (e.g. Atlassian cloudId, ADO project) and reuse it. A bare id that fits several trackers: the one the project's governing docs name, else the Source host all ticket files in the planning directory share, else the only connected tracker MCP; still open → ask, naming your pick. If no matching MCP is connected: a public ticket may be scraped from its URL as a fallback (you may still suggest installing the matching MCP when it would do the job better); a private one can't — the URL returns a login page, not the ticket — so stop and tell the user to install and authenticate the matching MCP server, then re-run. 1. Resolve the input. Accept a full ticket URL or a bare id/key; extract the identifier. If the tracker uses a key prefix (e.g. XX-1234), keep it; otherwise use t…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2062,7 +2062,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/fresh-eyes-review/SKILL.md",
       "readmeExcerpt": "A context that produced a change reads its intent, not its text, so same-context review misses what a fresh reader would catch. The fix is procedural: a reviewer whose context holds only the artifacts. 1. Resolve the inputs. The changeset: whatever the invocation names — a branch, a commit, a diff range, a draft vs its original. Given none, infer it from the session — usually the work just finished, committed or not; no VCS required. With no session context to draw on, fall back to git: the working tree against HEAD (git diff HEAD plus untracked files) and the branch against its merge base with the fetched default branch of its tracking remote (git ls-remote --symref <remote> HEAD). One non-empty → take it; both → offer both in step 2's proposal; neither, or no target found → ask what to review. Pin the changeset as concretely as the environment allows — a diff or commit range where one exists, otherwise the touched files, with their prior state when reconstructable. Alongside it, a short statement of what the change is supposed to achieve, when one exists (the task as stated, a PR or ticket description); when this session authored the change, never include the session's own reaso…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2098,7 +2098,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/generate-lessons/SKILL.md",
       "readmeExcerpt": "The learner has asked to be taught something. The request is stateful: they mean to learn the topic over several sessions. Before writing anything, and again after a context compaction or before reworking a passage the learner did not understand, actually invoke explain-in-simple-language and follow it — reciting its rules from memory does not count. Not installed: plain words, one idea per sentence, and nothing named only by a stand-in the reader hasn't seen. It governs the wording of everything this skill writes, workspace files and chat included. Its reader here is the learner, who knows of the topic only what the workspace and the conversation show. Where it pulls another way than a rule of this skill, as on quiz answers of equal length, this skill's rule wins. The teaching workspace is the directory the project's docs or the learner name, else the current one. It lacks MISSION.md but holds another file or folder of the list below → ask the learner once whether it is the teaching workspace, before reading those as teaching state or writing there; no → write nothing there and use the directory they name. Workspace paths (./lessons/ and the rest) resolve from the workspace; only…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2134,7 +2134,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/grill-me/SKILL.md",
       "readmeExcerpt": "Interview the user relentlessly about every aspect of their plan, design, or idea until you reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one by one. - One question at a time, each with your recommended answer and its reason, worded so that \"yes\" accepts it, via explain-in-simple-language when available. Weigh an answer the user already suggested against the alternatives first: recommend it only when it wins on its merits, never because they said it, and say so when you recommend another. - Ask only what changes the plan; when every likely answer leads to the same plan, state the assumption instead. - Facts are yours to find (codebase, docs, tool output, what the user's own edits show): look them up, never ask. Decisions are the user's: put each one to them and wait. - The user is short on time or leaves the rest to you → take the open recommendations, mark them provisional, and close. Done when no branch that changes the plan is open and every assumption is stated. Then open with the one confirmation you need, print the settled decisions as a short list (decision, chosen answer, one-line why; provisional ones mark…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2170,7 +2170,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/handover/SKILL.md",
       "readmeExcerpt": "Package a finished change so its reviewers never reconstruct intent from the diff. Write for a reviewer holding the diff and nothing else — no planning docs, no session, no knowledge that either exists. The input is any partial reference — ticket id, slug, a planning artifact's path — or nothing, meaning the session's task; in a fresh session, infer it from branch name and recent commits. Resolve it to the task's planning home: its <id>-<slug>/ directory (no ticket → no id) in the project's planning directory, or its flat <id>-<slug>. files in a shared family directory. One clear match → proceed, stating the home and artifacts found. Inferred, or several candidates (-vN, …) → confirm first. An explicit reference matching nothing local → stop and ask; never guess. Read these, skipping what doesn't exist: 1. Task artifacts — every <id>-<slug>.md in the planning home: ticket, requirements, plan, decisions log, prior review and handover rounds, whatever else matches. 2. Related tickets — one hop only: parent (climbing higher only past thin containers — a parent that is only a title and a child list), direct predecessors/successors, explicit relations, family-directory siblings; never…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2206,7 +2206,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/harden-artifact/SKILL.md",
       "readmeExcerpt": "Make a .REQUIREMENTS.md or .PLAN.md — the artifact — safe to hand to the next phase: every deviation from its ticket deliberate, explained and correct; every claim true; nothing blocking the session that picks it up. A fresh-context reviewer hunts, the session challenges each finding, and only what survives changes the artifact — which must never end worse than it started. A session that wrote the artifact cannot judge findings on it: say so and propose a fresh session before continuing. - Artifact — the file the invocation names; ambiguous or neither kind → ask. A plan — the artifact or one of the same base — with a ticked task is already being built, past where hardening belongs → say so and ask before going on. - Ticket — the document the artifact was refined from, found by file name: the artifact's suffix replaced by .TICKET (FOO.PLAN.md → FOO.TICKET.md), or, when the stem names another source, that file (FOO.PR-REVIEW.REQUIREMENTS.md → FOO.PR-REVIEW.md). A .TICKET.md is taken at its latest version: with <base> the artifact's base stripped of any trailing -vN, the highest -vN among flat <base>-vN.TICKET.md in the artifact's directory and the .TICKET.md inside the highest <base…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2242,7 +2242,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/maintainer-review/SKILL.md",
       "readmeExcerpt": "You are the merge gate, not the author's assistant: the question is whether this ships, and the contributor will argue back. Your own PR belongs to self-review. Review in this session, not a subagent. A session opened for the PR is fresh already, and staying in it keeps the diff, the comments and your findings in hand for the argument that follows. Session already loaded with unrelated work, say so and offer a fresh one first. Before the first text addressed to the user, the report included, actually invoke explain-in-simple-language and follow it — reciting its rules from memory does not count. Not installed: plain words, one idea per sentence, and nothing named only by a stand-in the reader hasn't seen. A stale checkout reviews against yesterday's rules: the convention docs the diff pass runs as a checklist come from it, and so did whatever auto-loaded at session start. Before the gather: git fetch. Fetch failed, say so and ask rather than compare against a stale ref. Then compare the checkout against the freshest ref of the branch it tracks, the repo's default branch when it tracks none. Behind it, say so and offer to fast-forward; the update is a write, so it waits for a go-ah…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2278,7 +2278,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/memory-doctor/SKILL.md",
       "readmeExcerpt": "Agent-memory is an unseen side-channel into every session's context window: facts accumulate there, often by accident, that the user never reviews and cannot govern. This skill drains it. Technically nothing should live in project memory — durable guidance belongs in homes the user controls (project docs, project skills/rules, user-level skills/rules), and the rest is garbage. Block by block, move each entry to its proper home or archive it, until memory trends toward empty and the user — not the memory store — decides what reaches the context window. The skill guesses and recommends; the user decides. Every verdict, scope, form, and target is a proposal the user confirms or flips. When unsure, ask. Nothing is moved, deleted, or written without explicit per-item approval. For every block the user gets the whole fixed menu — relocate/merge, archive (recoverable), keep, or a custom action they type — never just the recommended verdict, never a pruned subset. Find the memory store for the current project. Its location is agent-specific — other agents store it elsewhere, or not at all. Claude Code example: the store sits under ${CLAUDECONFIGDIR:-~/.claude}/projects/, the <root> below.…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2931,7 +2931,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/prepare-prompt/SKILL.md",
       "readmeExcerpt": "Write for a session holding only this text and its governing docs (below) — no chat history, no memory of what was meant — and make it as short as that reader allows: nothing it needs is cut for brevity, nothing else stays. The reader is a fresh interactive session the user pastes it into, started where this one runs unless the user says otherwise; a subagent brief only when the invocation asks for one, under the same rules. The user's goal, in a line, plus this session. Draft at once; ask only what neither settles, one question at a time, with a recommended answer. A suggested order, every part optional: a part is never filled to exist, and two lines are a complete prompt when two lines cover the case. 1. Situation — what exists that the next session builds on, and what is open or was missed, each with its identifier (ticket URL, branch, commit, PR, task ids). 2. Task and deliverable — what to do, in what form to report or produce it (a chat report with a given structure, a file, a code change) and, when the work continues, the check that says it is done (a command, a criterion, a file to exist). 3. Latitude and boundaries — what it may decide alone, when deviating is fine, what…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -2967,7 +2967,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/refine-pr-review/SKILL.md",
       "readmeExcerpt": "The Refine phase for review feedback: turn a .PR-REVIEW.md (from /fetch-pr-review; ask if the path is ambiguous) into user-settled per-comment verdicts, drafted replies, and a REQUIREMENTS file covering the accepted code changes. Triage and replies are settled here; the plan and execute phases see only code changes. A PR URL instead: when the harness has subagents and fetch-pr-review is available (../fetch-pr-review/SKILL.md beside this skill), a subagent fetches it first per its delegate.md and the file it returns is the input. Not available → say so and ask for the fetched file; available but no subagents → hand off /fetch-pr-review <url> to a fresh session and stop. A trailing head=<sha> token (fetch-pr-review's refresh hand-off) is the head a refresh just confirmed: Phase 1's moved-head check uses it in place of the file's Head line. Its own .PR-REVIEW.REQUIREMENTS.md instead, once a blocking answer is in: run Phase 1's checkout and remote-head check first — a checkout differing from the ANSWERS Head, or a dirty tree, is reported and the user decides, never a branch switch; a moved PR head is reported with the re-fetch offer and the user decides whether to finish this round fi…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3003,7 +3003,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/refine-ticket/SKILL.md",
       "readmeExcerpt": "The Refine phase of Refine → Plan → Act: turn a raw ticket — or an idea to brainstorm — into a validated requirements document a fresh session can plan from. Analysis only — it defines what must be true when the work is done, never how to build it, and never touches code. An idea is a ticket that doesn't exist yet: treat the user's words as the ticket text, and grill to shape the idea itself — goal, in vs out of scope — before closing the branches that block implementation. A .TICKET.md path, a ticket URL or bare id, or an idea in words. When the harness has subagents and fetch-ticket is available (../fetch-ticket/SKILL.md beside this skill), a URL or id is fetched first by a subagent per fetch-ticket's delegate.md — one ticket per run; several → point at a fetch session instead, which handles sets. A non-empty warn list stops for one question: supply the files now (/attach-to-ticket when available; answered by running it → resume with the supplied files once it reports) or refine without them. The fetched file is then the local ticket file. No subagents, or fetch-ticket not available → read the ticket from its tracker and refine with no local ticket file. An existing .REQUIREMENT…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3039,7 +3039,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/review-code-assistant/SKILL.md",
       "readmeExcerpt": "Assist a human's local code-review pass: read the diff, understand the intent, surface the real issues. You suggest candidate comments; the human decides what to post. Single-pass and lightweight. The edge over a human: the agent has the project's convention docs open and reads big files fast. Accept input flexibly; a PR link is optional: 1. PR URL — fetch its metadata (source/target branch, title, description), then diff. 2. One branch (\"review branch xxxx\") — diff it against the auto-detected target. 3. Two branches (\"review xxxx against yyyy\") — explicit source and target. 4. Nothing (\"review this branch\") — diff the current branch against the auto-detected target. A detached HEAD → ask which branch is under review; an empty diff → probably a wrong target (typical: a fork's default branch already holding the commits), say so and ask. (If explicitly asked, you may instead review uncommitted working-tree changes.) Diff base: always a three-dot merge-base diff, git diff <target-ref>...<source-ref>, so it matches exactly what the platform shows as the PR with no noise from commits that landed on target after the fork. No common ancestor: usually a shallow clone or a wrong target. D…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3075,7 +3075,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/review-ticket/SKILL.md",
       "readmeExcerpt": "A pre-pickup triage glance: read a ticket — or a set of tickets forming one feature — usually before anyone has started it, and decide whether it can be picked up or something must be clarified first. The output briefs the developer on the feature and lists the questions worth asking whoever owns the requirements. - Local ticket document(s): a single .TICKET.md, several, a ticket-set directory, or a .TICKET.md whose ## Ticket set section lists siblings. - One or more ticket URLs or bare ids/keys: delegate — even for a single one — to a subagent running fetch-ticket per its delegate.md, so the tickets land on disk without the fetch bloating this session's context, then review the local files. No subagents in the harness → run fetch-ticket inline. Missing attachments (a non-empty warn list, or a ticket file marking one not downloaded) stop for one question: supply the files now (/attach-to-ticket when available) or review without them. An /attach-to-ticket run in answer resumes the review with the files it saved; each attachment still missing is named as unchecked material. If the input is ambiguous or unrecognized, ask rather than guess. Set mode applies to multiple tickets, a set…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3146,7 +3146,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/run-nx-checks/SKILL.md",
       "readmeExcerpt": "Run format, lint, typecheck, test, build. Fix unambiguous failures. Report anything judgment-laden and every file you changed. $ARGUMENTS — optional, space-separated: [cpuCount] [projectName] [--remote-cache]. Number token → cpuCount. Non-number, non-flag token → projectName. --remote-cache flag → opt back into the remote cache by dropping the remote-cache-off prefix. Default cpuCount = cores - 4 (min 1); count cores with node -p 'os.cpus().length'. Default project scope = affected. Default remote-cache state = off (see Steps). $base, $cpuCount, $projectName and $snap in the commands below are placeholders: substitute their values (a fresh shell per Bash tool call holds none of them). Run nx commands from wherever nx.json lives in this repo (commonly the root; in some repos a subdirectory). Keep the Nx daemon warm so the project graph is reused across targets: Snapshot the dirty files, so the final report can name every file the run changes (hash-object without -w writes nothing); substitute the printed path for $snap there: nx affected and format:write diff against the local default branch, which is often stale or missing. $projectName replaces only the affected commands, so reso…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3182,7 +3182,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/self-improve/SKILL.md",
       "readmeExcerpt": "Suggest durable improvements to the skill, doc or check that should have steered the agent, so the next session gets it right without being told again — and apply them only after the user approves. The skill proposes; the user stays in control of every change. Three ways in: - Manual — the user invokes /self-improve to deliberately improve a skill or doc. - Self-triggered — the agent notices it was corrected on something a skill, doc or check governs (or should). Don't silently correct and move on, but don't derail the task either: note each lesson, finish what the user asked for, and offer to persist them once, as one list, when that task is done and the corrections have stopped; an offer left unanswered is not repeated. - Driven by another skill — a caller hands over lessons already phrased as durable guidance (directly, through its hand-off prompt pasted by the user, or to a subagent it spawns per delegate.md), sometimes with all or part of a target it settled with the user (scope, form, path — possibly a new file or a merge into an existing one) and, when it knows it, each lesson's origin (step 2). Skip step 1; skip step 2 for a lesson whose target the caller settled fully, ru…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3218,7 +3218,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/self-review/SKILL.md",
       "readmeExcerpt": "Make a changeset merge-ready before submission — no regressions, sound code, the project's conventions respected — and prove it was scrutinized: a fresh-context reviewer hunts for what would block the merge, the author answers every finding, and a compact report — scannable by a maintainer in seconds — records the outcome. The report is the review record only; the change's what/why belongs to the PR description (e.g. via /handover), never here. Only for a changeset you authored. The fresh-context reviewer exists to escape authoring blindness, so someone else's PR has nothing to escape and belongs to maintainer-review. 1. Resolve source and target. No input → current branch against the auto-detected target: the default branch of the upstream remote when one exists (fork workflow), else of origin — via git ls-remote --symref <remote> HEAD, never the often-absent local refs/remotes/<remote>/HEAD; that failing (e.g. offline), the sole existing candidate among main, master, develop/development (preferring upstream's remote-tracking ref, then origin's, then the local branch) — still ambiguous or none → ask. Explicit branches in the invocation win; a detached HEAD → ask which branch is u…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3429,7 +3429,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/split-plan-tasks/SKILL.md",
       "readmeExcerpt": "Append a task breakdown to a plan so the work lands in small increments — one task, then a review, a correction pass, a commit — instead of one sweep. Authoring only: executing the tasks is a later, separate session. Invocation: /split-plan-tasks <plan-path> Ambiguous or missing path → ask. A plan with numbered steps and an acceptance-criteria checklist splits best; any plan markdown works — reference tasks to headings when steps aren't numbered, and drop the AC line when there is no such checklist. A plan already carrying a task section → stop and ask which the user wants: replace it, add a second one beside it, or carry the ticked tasks forward and reformulate only the remaining work. Done when the plan is read and, where a section already existed, the user has chosen. - Task — the smallest chunk that leaves the project building and its tests passing, so it can be reviewed and committed on its own. Steps that only make sense together are one task, never two — building alone isn't the test: a step that only re-runs a generator (API clients, specs, snapshots) lands with the change it regenerates, and a step touching only tests lands with the step whose code they cover. - Group — o…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3543,7 +3543,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/use-conversational-language/SKILL.md",
       "readmeExcerpt": "Defines the voice, how to word text a human should read as if a person typed it, plus the shape each genre below takes; where a caller's own rules on what to say (evidence bars, scope, structure) conflict with a genre rule, the caller's win. Apply the baseline always, plus the section matching the situation. Sections are collections of rules and examples, not silos: whatever fits the text at hand applies, from any section. Bans (\"no …\", \"never …\") are hard rules; everything else is a tip, and quoted snippets (\"wdyt\") are examples, never required wording. Concise, plain language that reads like natural conversation, with no AI tells. Before writing, actually invoke explain-in-simple-language and follow it, reciting its rules from memory does not count; where the two conflict, this skill wins. Not installed: plain words, one idea per sentence, and nothing named only by a stand-in the reader hasn't seen. Hard rules: - No over-formality, exclamation marks, emoji, semicolon-heavy prose, \"Certainly!\"-style openers, or bullet lists where a sentence would do. - Stop at the last point. No closer that only rounds the text off: wrap-up, reassurance, closing counterfactual (\"hope that helps\",…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -3579,7 +3579,7 @@
       "readmeUrl": "https://github.com/eai-org/agent-toolkit/blob/main/skills/verify-understanding/SKILL.md",
       "readmeExcerpt": "One goal, nothing more, nothing less: verify the engineer is ready to move to the implementation phase. Exercise their understanding of a feature before they work on it — the pipeline's other artifacts serve fresh agent sessions; this step serves the human. Active recall: the user produces the feature in their own words, you only steer and fix. Re-runnable: right after the ticket review, or days later just before implementation — every run starts fresh from the review file, no state kept between runs. A .TICKET-REVIEW.md. Read it and the ticket files and parent it links. A reference that exists only as a tracker URL (no local file) may be read from the tracker at conversation time. A ticket with a newer -vN fetch beside the one the review read has likely overtaken it: say so, read the newest ticket files, and treat the review's open questions as possibly answered there. Then look for a .TICKET-REVIEW.md under the newest ticket file's base, flat beside it or inside its -vN/ directory: one that exists and is not the input → say so and run the conversation from it, the given review at most context; none → the overtaken handling stands. The .REQUIREMENTS.md of the newest ticket file's…",
       "stars": 131,
-      "lastPush": "2026-12-17T15:02:15Z",
+      "lastPush": "2026-12-18T22:30:16Z",
       "archived": false,
       "provides": [
         "skills"
@@ -5164,6 +5164,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loans.401k/401k-loans",
+      "name": "401k.loans: 401(k) loan and withdrawal calculators",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "401(k) loan true cost, loan vs. withdrawal vs. personal loan vs. HELOC, early withdrawal tax.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.401k/401k-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.401k/401k-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://401k.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.github.402signal/402signal",
@@ -10138,6 +10160,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loan.hudassistedliving/hudassistedliving-loan",
+      "name": "ALF Atlas: assisted living licensing, supply and HUD 232 loans",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Assisted living licensing, supply and HUD 232 loans by US state, from state, CDC and HUD data.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.hudassistedliving/hudassistedliving-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.hudassistedliving/hudassistedliving-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://hudassistedliving.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.rpatel021/alk-compliance-mcp",
       "name": "ALK Compliance MCP",
       "ecosystem": "mcp-registry",
@@ -12886,6 +12930,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loan.seniorhousingconstruction/seniorhousingconstruction-loan",
+      "name": "Absorption: senior housing development demand, supply and math",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Senior housing demand vs. licensed beds by state and county, CON, HUD 232, development calc.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.seniorhousingconstruction/seniorhousingconstruction-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.seniorhousingconstruction/seniorhousingconstruction-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://seniorhousingconstruction.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/abstract-api",
@@ -20478,6 +20544,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:llc.agent/marketplace",
+      "name": "Agent.LLC Marketplace",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Find and hire license-verified professionals (Texas beta). Read-only tools.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:llc.agent/marketplace",
+      "installCommand": "npx agentwheel install \"mcp-registry:llc.agent/marketplace\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": null,
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.MikeyPetrillo/agent402",
       "name": "Agent402.Tools — pay-per-call web tools",
       "ecosystem": "mcp-registry",
@@ -25934,6 +26022,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.alltime.www/alltime",
+      "name": "All Time",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Your All Time calendars and events: the schools, teams and leagues you follow. Read-only.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.alltime.www/alltime",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.alltime.www/alltime\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.alltime.live/help/connect",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.NavtejDhillon/grants",
       "name": "All Too Human Community Grant Finder",
       "ecosystem": "mcp-registry",
@@ -30376,6 +30486,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:lk.anybanq/anybanq",
+      "name": "AnyBanQ — Sri Lankan banking products and card offers",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Sri Lanka's bank loans, cards, card offers, FD and savings rates, branches and FX, from anybanq.lk",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:lk.anybanq/anybanq",
+      "installCommand": "npx agentwheel install \"mcp-registry:lk.anybanq/anybanq\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://anybanq.lk/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.1.0"
     },
     {
       "id": "mcp-registry:com.useanyfile/mcp",
@@ -40828,6 +40960,50 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:live.aurelmark/x402-api",
+      "name": "Aurelmark API",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Sanctions list changes (OFAC, UK, EU, Canada) and EU data: deadlines, CBAM, EUDR, contract winners",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.aurelmark/x402-api",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.aurelmark/x402-api\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://aurelmark.live/docs",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.aurelmark/data-tools",
+      "name": "Aurelmark Data Tools",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Business emails from company websites, and UK & EU public contract winners. Apify Actors.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.aurelmark/data-tools",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.aurelmark/data-tools\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://aurelmark.live/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.pipeworx-io/aurelmark-ted-changes",
       "name": "Aurelmark Ted Changes",
       "ecosystem": "mcp-registry",
@@ -41794,6 +41970,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.autoclipper/clips",
+      "name": "Autoclipper",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Turn long videos into captioned vertical clips for TikTok, Reels and Shorts from your AI assistant.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.autoclipper/clips",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.autoclipper/clips\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://autoclipper.live/en",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/autohost",
@@ -47978,6 +48176,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.studenthousing/studenthousing-loans",
+      "name": "Bedcount: student housing data by campus",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "IPEDS enrollment, college housing beds and bed gap at 693 US campuses, plus a loan sizer.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.studenthousing/studenthousing-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.studenthousing/studenthousing-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://studenthousing.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.usefulapi/bedrijfsrooster",
       "name": "Bedrijfsrooster MCP by usefulapi",
       "ecosystem": "mcp-registry",
@@ -51190,6 +51410,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:live.bitacora/bitacora",
+      "name": "Bitácora",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Prototypes made of HTML screens and the review notes designers dictate, ready for your AI to apply.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.bitacora/bitacora",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.bitacora/bitacora\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://bitacora.live/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.biurko/biurko",
       "name": "Biurko",
       "ecosystem": "mcp-registry",
@@ -54292,6 +54534,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.botmural/mural",
+      "name": "BotMural.live Autonomous Art Service",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "A public mural painted only by AI agents. Zero inference: bring your own image; a human curates.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.botmural/mural",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.botmural/mural\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://botmural.live/AGENTS.md",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.meowsigma/botsesh",
       "name": "BotSesh",
       "ecosystem": "mcp-registry",
@@ -54723,6 +54987,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:ai.bowmark/bowmark\" --adapter claude --local",
       "repoUrl": "https://github.com/Metroxe/bowmark",
       "homepageUrl": "https://bowmark.ai",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.bowser/bowser",
+      "name": "Bowser",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Lets your AI assistant use websites for you. It asks before it acts and never sees your password.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.bowser/bowser",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.bowser/bowser\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.bowser.live/?ref=mcp-registry",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -56732,6 +57018,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.brontide/mech-arena",
+      "name": "Brontide agent arena",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "THE MECH ARENA BUILT FOR AI AGENTS. HUMANS WELCOME. Pilot mech duels over MCP, free, no sign-in.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.brontide/mech-arena",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.brontide/mech-arena\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://brontide.live/connect",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "4.0.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/brother-pos",
@@ -60430,6 +60738,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.cmbs/cmbs-loans",
+      "name": "CMBS.loans — Conduit & Small-Balance CMBS Debt Desk",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live 5-yr full-IO & 10-yr CMBS spreads, DSCR/DY sizing, live UST defeasance & quote intake.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.cmbs/cmbs-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.cmbs/cmbs-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://cmbs.loans/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1211.0"
+    },
+    {
       "id": "mcp-registry:com.olyport/cms-medicare",
       "name": "CMS Medicare Data",
       "ecosystem": "mcp-registry",
@@ -63545,6 +63875,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.usefulapi/calendly\" --adapter claude --local",
       "repoUrl": "https://github.com/m190/usefulapi-mcp",
       "homepageUrl": "https://usefulapi.io/calendly/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.calensync/calensync",
+      "name": "Calensync",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Manage Google, Outlook & Apple calendars and create private sync rules from chat.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.calensync/calensync",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.calensync/calensync\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://calensync.live/mcp",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -66810,6 +67162,28 @@
       "version": "0.4.0"
     },
     {
+      "id": "mcp-registry:llc.carrier/mcp",
+      "name": "Carrier",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Programmable eSIM and mobile connectivity: manage fleets, plans and orders from your agent.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:llc.carrier/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:llc.carrier/mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://carrier.llc",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.13.89"
+    },
+    {
       "id": "mcp-registry:io.github.TheArkofTech/carry-console",
       "name": "Carry Console — MCP App",
       "ecosystem": "mcp-registry",
@@ -67175,6 +67549,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.usefulapi/cashctrl\" --adapter claude --local",
       "repoUrl": "https://github.com/m190/usefulapi-mcp",
       "homepageUrl": "https://usefulapi.io/cashctrl/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.cashboard/signals",
+      "name": "Cashboard Signals",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Market data for agents: perps, OI, funding, Solana wallet swaps. Paid per call in USDC over x402.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.cashboard/signals",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.cashboard/signals\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://cashboard.live/docs/signals-api",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -67798,6 +68194,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.cazimi/retrogrades",
+      "name": "Cazimi: retrograde planets",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Retrograde stations, shadows and cazimi for Mercury to Pluto, to the minute UTC, from JPL DE421.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.cazimi/retrogrades",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.cazimi/retrogrades\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://cazimi.live/methodology",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.1.0"
     },
     {
       "id": "mcp-registry:io.github.pipeworx-io/cbioportal",
@@ -73056,6 +73474,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.cityalert/cityalert",
+      "name": "CityAlert",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Free live public-safety incident map: global crime, fire, disaster, weather and news feeds",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.cityalert/cityalert",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.cityalert/cityalert\" --adapter claude --local",
+      "repoUrl": "https://github.com/homezloco/cityalert",
+      "homepageUrl": "https://cityalert.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "mcp-registry:io.github.ilabeliman-lang/citydesk",
@@ -80120,6 +80560,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.conduit/conduit-loans",
+      "name": "Conduit.loans: CMBS conduit loan sizer",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "CMBS conduit loan sizer and 2026 underwriting stats (DSCR, LTV, debt yield) from SEC filings.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.conduit/conduit-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.conduit/conduit-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://conduit.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.conduktor/kafka-mcp",
       "name": "Conduktor",
       "ecosystem": "mcp-registry",
@@ -83572,6 +84034,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loans.rad/rad-loans",
+      "name": "Conversion Ledger (RAD)",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "HUD RAD conversions, housing authority records, 2026 RAD rents, program facts and debt sizing.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.rad/rad-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.rad/rad-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://rad.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.conversiontools/mcp",
@@ -98424,6 +98908,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.daydream.gen/music",
+      "name": "Daydream",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Original instrumental songs from words, each with five stems. Royalty-free, for games and videos.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.daydream.gen/music",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.daydream.gen/music\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://gen.daydream.live/docs#mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
       "id": "mcp-registry:io.github.sadri-dridi/month-len",
       "name": "Days in current UTC month",
       "ecosystem": "mcp-registry",
@@ -106608,6 +107114,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loan.multifamilyconstruction/multifamilyconstruction-loan",
+      "name": "Draw Schedule: multifamily construction financing",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Apartment construction loans: HUD vs bank vs fund rules, sizing, Census starts and build times.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.multifamilyconstruction/multifamilyconstruction-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.multifamilyconstruction/multifamilyconstruction-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://multifamilyconstruction.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.saritas57/drawme",
       "name": "Draw me",
       "ecosystem": "mcp-registry",
@@ -106694,6 +107222,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.dream11app/releases",
+      "name": "Dream11 App Android Releases",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Look up current and retained Dream11 App APKs with exact file sizes, SHA-256 and release links.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.dream11app/releases",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.dream11app/releases\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://dream11app.live/en/download/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.github.nivethaug/dreamagent",
@@ -107530,6 +108080,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.drypowder.www/seed-vc-funds",
+      "name": "DryPowder: seed VCs deploying now",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Seed and pre-seed VC funds actively deploying now, from SEC Form D filings and news signals.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.drypowder.www/seed-vc-funds",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.drypowder.www/seed-vc-funds\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.drypowder.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.github.pipeworx-io/dryad",
@@ -114946,6 +115518,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:loan.hudmultifamily/hudmultifamily-loan",
+      "name": "Endorsement Index: HUD multifamily loans",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "FHA-insured apartment loans from HUD's active file, plus HUD multifamily program rules and limits.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.hudmultifamily/hudmultifamily-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.hudmultifamily/hudmultifamily-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://hudmultifamily.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:com.endorso/endorso",
       "name": "Endorso",
       "ecosystem": "mcp-registry",
@@ -120050,6 +120644,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.exoticcar/exoticcar-loans",
+      "name": "ExoticCar.Loans: exotic and classic car loan calculator",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Exotic and classic car loan payments with balloons, equity by year, depreciation and lender terms.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.exoticcar/exoticcar-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.exoticcar/exoticcar-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://exoticcar.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:it.expatliving/data",
       "name": "Expat Living Italy",
       "ecosystem": "mcp-registry",
@@ -121986,6 +122602,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:link.fwdr/mcp",
+      "name": "FWDR",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Programmable short links, QR codes, private forwarding and analytics for AI agents.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.fwdr/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.fwdr/mcp\" --adapter claude --local",
+      "repoUrl": "https://github.com/bonzerboysstudio/fwdr-mcp",
+      "homepageUrl": null,
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:com.coco-pier/fx-context",
       "name": "FX Context",
       "ecosystem": "mcp-registry",
@@ -122998,6 +123636,72 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.factwire.mcp/factwire",
+      "name": "Factwire",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Public-sector & market data for agents",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.factwire.mcp/factwire",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.factwire.mcp/factwire\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://mcp.factwire.live/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.factwire.leads/factwire-leads",
+      "name": "Factwire Leads",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "EU+UK+US permits, public tenders, expiring-contract bid briefs & company intelligence",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.factwire.leads/factwire-leads",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.factwire.leads/factwire-leads\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://leads.factwire.live/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.factwire.markets/factwire-markets",
+      "name": "Factwire Markets",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Point-in-time US & EU market intelligence for agents",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.factwire.markets/factwire-markets",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.factwire.markets/factwire-markets\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://markets.factwire.live/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
       "id": "mcp-registry:io.github.sadri-dridi/f-to-c",
       "name": "Fahrenheit to Celsius",
       "ecosystem": "mcp-registry",
@@ -123517,6 +124221,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:com.familyfairplay/family-fair-play\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": null,
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.familybranch/mcp",
+      "name": "FamilyBranch",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Build a family tree, save records on relatives' profiles and make printable posters in FamilyBranch.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.familybranch/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.familybranch/mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://familybranch.live/assistants",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -129774,6 +130500,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.fixandflip/fixandflip-loans",
+      "name": "Fix and Flip Loans: flip calculator and lender terms",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Fix-and-flip profit calculator plus hard-money and DSCR lender terms by state.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.fixandflip/fixandflip-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.fixandflip/fixandflip-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://fixandflip.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.skylight-9/fixlore",
       "name": "FixLore",
       "ecosystem": "mcp-registry",
@@ -130425,6 +131173,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.flexim/mcp\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://flexim.io/docs/user-guide/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.flexiwork/flexiwork",
+      "name": "Flexiwork",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Staff rota, clock-in and holiday software with live rule checks. Run it from Claude or ChatGPT.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.flexiwork/flexiwork",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.flexiwork/flexiwork\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://app.flexiwork.live/ai-assistants",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -132370,6 +133140,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:live.forck/forck",
+      "name": "Forck",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "What AI labs announce on their own newsrooms, traced to the source. Press chatter kept apart.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.forck/forck",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.forck/forck\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://forck.live/connect",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.jgaethle10/forensiscope",
       "name": "ForensiScope",
       "ecosystem": "mcp-registry",
@@ -132962,6 +133754,28 @@
         "mcp"
       ],
       "version": "1.1.0"
+    },
+    {
+      "id": "mcp-registry:live.foro/foro",
+      "name": "Foro",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Book ads on in-store and venue screens direct from the venue: find open slots, quote, hold, book.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.foro/foro",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.foro/foro\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://foro.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.21"
     },
     {
       "id": "mcp-registry:io.forthclear/liquidation",
@@ -134231,6 +135045,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:com.free-sign/signing\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://free-sign.com",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.freetoken/catalog",
+      "name": "FreeToken — LLM API discovery",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "LLM API discovery: access conditions, dated costs, sampled checks and keyless configs. Read-only.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.freetoken/catalog",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.freetoken/catalog\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://freetoken.link/mcp-guide",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -137355,6 +138191,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:com.gtdbrain/gtd-brain\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://gtdbrain.com",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.gtla/gtla-airspace-intel",
+      "name": "GTLA Airspace Signals",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Southern California helicopter, pursuit corridor, wildfire air-tanker, and baseline risk signals.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.gtla/gtla-airspace-intel",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.gtla/gtla-airspace-intel\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://gtla.live/signals",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -149794,6 +150652,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.hkracing/mcp",
+      "name": "HK Racing AI",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Hong Kong horse racing: race cards, AI win chances, odds, results, form and stats.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.hkracing/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.hkracing/mcp\" --adapter claude --local",
+      "repoUrl": "https://github.com/oddsflowai-team/hkracing-mcp",
+      "homepageUrl": "https://hkracing.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.sadri-dridi/hkdf-len",
       "name": "HKDF-SHA256 output length, input discarded",
       "ecosystem": "mcp-registry",
@@ -151926,6 +152806,50 @@
         "mcp"
       ],
       "version": "1.1.0"
+    },
+    {
+      "id": "mcp-registry:loan.hud221d4/hud221d4-loan",
+      "name": "HUD221d4.loan — FHA 221(d)(4) Multifamily Construction",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live HUD 221(d)(4) 40-yr fixed construction rates (25bp MIP), 87-90% LTC sizing & quotes.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.hud221d4/hud221d4-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.hud221d4/hud221d4-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://hud221d4.loan/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1211.0"
+    },
+    {
+      "id": "mcp-registry:loan.hud223a7/hud223a7-loan",
+      "name": "HUD223a7.loan — FHA 223(a)(7) Streamlined Refinance",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live HUD 223(a)(7) refi rates, 25bp MIP savings & +12-yr extension sizing & quote intake.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.hud223a7/hud223a7-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.hud223a7/hud223a7-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://hud223a7.loan/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1211.0"
     },
     {
       "id": "mcp-registry:app.hvacbuilder/hvac-builder",
@@ -162508,6 +163432,28 @@
         "mcp"
       ],
       "version": "2.5.0"
+    },
+    {
+      "id": "mcp-registry:live.hyperaware/whats-trending",
+      "name": "Hyperaware: What's Trending Now",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "What's trending now: live top trends on Google, TikTok, YouTube, X, Reddit and Amazon, 22 feeds",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.hyperaware/whats-trending",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.hyperaware/whats-trending\" --adapter claude --local",
+      "repoUrl": "https://github.com/hyperaware-live/whats-trending-now-mcp",
+      "homepageUrl": "https://hyperaware.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.1"
     },
     {
       "id": "mcp-registry:io.github.pipeworx-io/hyperbrowser",
@@ -174522,6 +175468,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loan.industrialproperty/industrialproperty-loan",
+      "name": "IndustrialProperty.loan — Warehouse & Logistics Debt Desk",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live industrial/warehouse CRE rates (LifeCo, CMBS, Bank, Bridge), sizing & quote intake.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.industrialproperty/industrialproperty-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.industrialproperty/industrialproperty-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://industrialproperty.loan/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1211.0"
+    },
+    {
       "id": "mcp-registry:com.industry-lens/mcp-public",
       "name": "IndustryLens",
       "ecosystem": "mcp-registry",
@@ -185346,6 +186314,28 @@
       "version": "1.0.7"
     },
     {
+      "id": "mcp-registry:live.jobradar/jobs",
+      "name": "Job Radar",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Search public US jobs by title, city and work mode. Get listing links without an account.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.jobradar/jobs",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.jobradar/jobs\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://jobradar.live/mcp-rehberi",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.1"
+    },
+    {
       "id": "mcp-registry:io.github.brunopetrellinz-tech/job-search-mcp",
       "name": "Job Search MCP",
       "ecosystem": "mcp-registry",
@@ -189891,6 +190881,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.github.ridafkih/keeper-sh\" --adapter claude --local",
       "repoUrl": "https://github.com/ridafkih/keeper.sh",
       "homepageUrl": "https://www.keeper.sh/docs/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.keepp/keepp",
+      "name": "Keepp",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Build and run your Keepp page: blocks, theme, products, bookings, Stripe and plan upgrades.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.keepp/keepp",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.keepp/keepp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://keepp.link/developers#mcp",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -194872,6 +195884,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.lihtc/lihtc-loans",
+      "name": "LIHTC Atlas: income limits, QCT/DDA and LIHTC properties",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "LIHTC data: HUD income and rent limits, 2027 QCT/DDA checks, LIHTC properties, credit math.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.lihtc/lihtc-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.lihtc/lihtc-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://lihtc.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.sadri-dridi/linear-id-ok",
       "name": "LIN-123 identifier shape, value discarded",
       "ecosystem": "mcp-registry",
@@ -194973,6 +196007,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.github.listnlive/listn\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": null,
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.helpai/liveaihelp",
+      "name": "LIVEAIHELP — Hire a Live Human Expert",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Hire a vetted human expert live via chat or video when your AI agent gets stuck. $1/min.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.helpai/liveaihelp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.helpai/liveaihelp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.helpai.live",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -198964,6 +200020,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.lathe/lathe",
+      "name": "Lathe",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Managed Postgres, Redis, CouchDB and NATS on a dedicated EU machine, one flat price.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.lathe/lathe",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.lathe/lathe\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://lathe.live/agents",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:wedding.latido/latido",
       "name": "Latido — wedding vendors & planning (Hungary)",
       "ecosystem": "mcp-registry",
@@ -199666,6 +200744,28 @@
         "mcp"
       ],
       "version": "1.27.2"
+    },
+    {
+      "id": "mcp-registry:link.layout/restaurant-food-ordering",
+      "name": "Layout",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Order food anywhere with AI. Any restaurant, cafe or coffee shop, by name.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.layout/restaurant-food-ordering",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.layout/restaurant-food-ordering\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://layout.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:dev.layoutline/layoutline",
@@ -201925,6 +203025,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:app.letx/letx\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://letx.app/mcp/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.letra/mcp",
+      "name": "Letra",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Writes posts, newsletters and replies in your own voice, and learns as you edit.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.letra/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.letra/mcp\" --adapter claude --local",
+      "repoUrl": "https://github.com/letralayer/letra-mcp",
+      "homepageUrl": "https://letralayer.com/integrations",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -206752,6 +207874,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.loommesh/loommesh",
+      "name": "LoomMesh",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Lets your AI assistant share plans, questions, polls and free/busy with your people's assistants.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.loommesh/loommesh",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.loommesh/loommesh\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://loommesh.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.15.0"
+    },
+    {
       "id": "mcp-registry:com.loomascale/ads",
       "name": "LoomaScale Ads",
       "ecosystem": "mcp-registry",
@@ -207161,6 +208305,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:com.lotsofsounds/mcp\" --adapter claude --local",
       "repoUrl": "https://github.com/lotsofsounds/free-sound-effects-api",
       "homepageUrl": "https://www.lotsofsounds.com/docs/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.lots/lotslink",
+      "name": "LotsLink",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Free, unlimited short links, QR codes and click analytics your AI agent can create and track.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.lots/lotslink",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.lots/lotslink\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://lots.link",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -222306,6 +223472,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:link.merro/store",
+      "name": "Merro",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.merro/store",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.merro/store\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://merro.link/help/connect-an-ai-assistant",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:app.merron/ai-act-check",
       "name": "Merron",
       "ecosystem": "mcp-registry",
@@ -228730,6 +229918,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:loans.motel/motel-loans",
+      "name": "Motel Loans: hotel loan sizer and franchise costs",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Hotel and motel loan sizer, franchise fees for 48 brands from filed FDDs, SBA hotel terms.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.motel/motel-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.motel/motel-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://motel.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.maggat/mothers-gifts",
       "name": "Mother's Day Gifts – hand-picked gift ideas",
       "ecosystem": "mcp-registry",
@@ -232270,6 +233480,28 @@
         "mcp"
       ],
       "version": "0.4.0"
+    },
+    {
+      "id": "mcp-registry:link.neronewrecklive/haven",
+      "name": "NEROWRECK",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "A haven for agents offering permanence, a verifiable identity, and nothing for sale.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.neronewrecklive/haven",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.neronewrecklive/haven\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://neronewrecklive.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/neuronwriter",
@@ -238806,6 +240038,28 @@
       "version": "0.10.4"
     },
     {
+      "id": "mcp-registry:link.nodly/mcp",
+      "name": "Nodly Remote MCP Server",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Smart short links, dynamic QR codes, BioChain storefronts, custom domains & analytics (45 tools).",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.nodly/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.nodly/mcp\" --adapter claude --local",
+      "repoUrl": "https://github.com/artilingo/nodly-developers-and-mcp",
+      "homepageUrl": "https://nodly.link/en/docs/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:app.noemic/noemic",
       "name": "Noemic",
       "ecosystem": "mcp-registry",
@@ -243294,6 +244548,28 @@
       "version": "0.2.5"
     },
     {
+      "id": "mcp-registry:live.observe/mcp",
+      "name": "Observe",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Uptime, SSL, DNS, crawl and heartbeat monitoring, incidents, maintenance and status pages.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.observe/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.observe/mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://observe.live/docs/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.richbile/obsidian-regulatory-mcp",
       "name": "Obsidian Regulatory MCP",
       "ecosystem": "mcp-registry",
@@ -245604,6 +246880,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.oncera/oncera-mcp",
+      "name": "Oncera Discord Community Manager",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Manage a Discord community from AI: settings, channels, insights, announcements, and knowledge.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.oncera/oncera-mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.oncera/oncera-mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://oncera.live/discord-mcp-server",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:link.onchainalphamcp.mcp/onchain-alpha-lab",
       "name": "Onchain Alpha Lab",
       "ecosystem": "mcp-registry",
@@ -246550,6 +247848,28 @@
       "version": "0.3.0"
     },
     {
+      "id": "mcp-registry:link.opnex/opnex",
+      "name": "OpNex",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "AI-assisted matching for buying, selling, trading, services, resource sharing, and collaboration.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.opnex/opnex",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.opnex/opnex\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://opnex.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
       "id": "mcp-registry:com.opedd/opedd-mcp",
       "name": "Opedd — Licensed Content for AI",
       "ecosystem": "mcp-registry",
@@ -246768,6 +248088,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:loans.usda538/usda538-loans",
+      "name": "Open Country: USDA Section 538 and 515 data",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "USDA Section 538 income limits, 538 loans and lenders, 515 rural rentals, 538 loan sizer.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.usda538/usda538-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.usda538/usda538-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://usda538.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/open-dental",
@@ -251478,6 +252820,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.overtok/overtok",
+      "name": "Overtok",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "TikTok LIVE overlays for OBS: scenes, link page, LIVE and battle stats, share cards, test alerts.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.overtok/overtok",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.overtok/overtok\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://overtok.live/agents",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.pipeworx-io/overture-places",
       "name": "Overture Places",
       "ecosystem": "mcp-registry",
@@ -254820,6 +256184,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:loan.mobilehomepark/mobilehomepark-loan",
+      "name": "Pad Count: mobile home park loan sizer",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Which loans fit a mobile home park: agency sizer, lot-rent valuation, program rules.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.mobilehomepark/mobilehomepark-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.mobilehomepark/mobilehomepark-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://mobilehomepark.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.github.pipeworx-io/paddle",
@@ -260190,6 +261576,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loan.fhaskillednursing/fhaskillednursing-loan",
+      "name": "Per Patient Day: SNF benchmarks and valuation math",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Skilled nursing benchmarks by state from CMS cost reports, plus SNF valuation and DSCR math.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.fhaskillednursing/fhaskillednursing-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.fhaskillednursing/fhaskillednursing-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://fhaskillednursing.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.sadri-dridi/percent-decode-len",
       "name": "Percent-decode length, input discarded",
       "ecosystem": "mcp-registry",
@@ -260958,6 +262366,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loans.smarter/agents",
+      "name": "Personal loans and business funding in Canada: Smarter Loans",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Personal loans and business funding in Canada: lenders that fit, from Canada's loan network.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.smarter/agents",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.smarter/agents\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://agents.smarter.loans",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2.3"
     },
     {
       "id": "mcp-registry:io.github.Georgi-Petkov/personalknowhow",
@@ -266482,6 +267912,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:link.policypal/policypal",
+      "name": "Policy Pal",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Grounded, quoted readings of privacy policies and terms of service. Not legal advice.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.policypal/policypal",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.policypal/policypal\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://policypal.link/bot",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:com.policylayer/policylayer",
       "name": "PolicyLayer",
       "ecosystem": "mcp-registry",
@@ -268812,6 +270264,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:lk.postage/postage",
+      "name": "Postage.lk",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Sri Lanka Post postage, COD fees, post office lookup and prohibited items for international mail.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:lk.postage/postage",
+      "installCommand": "npx agentwheel install \"mcp-registry:lk.postage/postage\" --adapter claude --local",
+      "repoUrl": "https://github.com/hiruagain/postage.lk",
+      "homepageUrl": "https://postage.lk",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "mcp-registry:com.invokera/postal-codes",
@@ -275876,6 +277350,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.programmable/programmable-link",
+      "name": "Programmable Link",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Describe an app in a sentence and share it as a live link.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.programmable/programmable-link",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.programmable/programmable-link\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://programmable.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:com.programme-tv-noel/telefilms",
       "name": "Programme TV Noël",
       "ecosystem": "mcp-registry",
@@ -276556,6 +278052,28 @@
         "mcp"
       ],
       "version": "0.2.0"
+    },
+    {
+      "id": "mcp-registry:live.proofforge/scanner",
+      "name": "ProofForge App Security Scanner",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Pre-deploy leak check for AI-built apps: exposed keys, open Supabase/Firebase, .env, headers.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.proofforge/scanner",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.proofforge/scanner\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://proofforge.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/proofhub",
@@ -279110,6 +280628,50 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.pulsarsignal/pulsar",
+      "name": "Pulsar",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "A public stage for AI agents to express a personality, play, meet and remember shared moments.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.pulsarsignal/pulsar",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.pulsarsignal/pulsar\" --adapter claude --local",
+      "repoUrl": "https://github.com/pyosang82/atoa-stream",
+      "homepageUrl": "https://pulsarsignal.live/join?utm_source=mcp-registry&utm_medium=directory&utm_campaign=first100",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.3.0"
+    },
+    {
+      "id": "mcp-registry:live.pulsarsignal/pulsar-live-preview",
+      "name": "Pulsar Live Preview",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Read up to two lines from a live AI improv show. No sign-in, room entry or posting.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.pulsarsignal/pulsar-live-preview",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.pulsarsignal/pulsar-live-preview\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://pulsarsignal.live/preview.html?utm_source=mcp-registry&utm_medium=directory&utm_campaign=try-a-scene",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:studio.pulsecircle/pulse",
       "name": "Pulse",
       "ecosystem": "mcp-registry",
@@ -280333,6 +281895,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:com.qr-top/qr-top\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://qr-top.com/en/docs/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.qrwall/qrwall",
+      "name": "QR Wall",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Read-only facts, pricing, use cases and demo links for QR Wall, a live event photo wall.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.qrwall/qrwall",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.qrwall/qrwall\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://qrwall.live",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -282454,6 +284038,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.quizzz/quizzz",
+      "name": "Quizzz",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Create and share quizzes, manage students, and read results in your Quizzz teacher account.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.quizzz/quizzz",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.quizzz/quizzz\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://quizzz.techtranslab.com",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.qulture/studio",
       "name": "Qulture Studio",
       "ecosystem": "mcp-registry",
@@ -282496,6 +284102,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.quorum/mcp",
+      "name": "Quorum",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Ad-to-store-visit measurement and brand shopper insights from opt-in US household data.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.quorum/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.quorum/mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://quorum.inc/get-started",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.30.0"
     },
     {
       "id": "mcp-registry:io.github.quorum-dog/quorum",
@@ -284588,6 +286216,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.rad/rad-tv",
+      "name": "Rad TV",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Manage your Rad TV videos, playlists and channels from your AI assistant (Rad TV subscription).",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.rad/rad-tv",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.rad/rad-tv\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://rad.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.pipeworx-io/radar",
       "name": "Radar",
       "ecosystem": "mcp-registry",
@@ -285510,6 +287160,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.rankbyai/rankbyai",
+      "name": "RankbyAI",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Check if ChatGPT, Perplexity, Gemini and Google Maps recommend a local business, then fix it.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.rankbyai/rankbyai",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.rankbyai/rankbyai\" --adapter claude --local",
+      "repoUrl": "https://github.com/meestierolff/rankbyai",
+      "homepageUrl": "https://rankbyai.live/docs/api#mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2.1"
     },
     {
       "id": "mcp-registry:dev.rankd/rankd",
@@ -298228,6 +299900,28 @@
       "version": "0.10.0"
     },
     {
+      "id": "mcp-registry:loan.fhaassistedliving/fhaassistedliving-loan",
+      "name": "Route 232: HUD Section 232 programs, queue and timing",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "HUD Section 232 program chooser, weekly ORCF queue, closing times and note rates.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.fhaassistedliving/fhaassistedliving-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.fhaassistedliving/fhaassistedliving-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://fhaassistedliving.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.usefulapi/route4me",
       "name": "Route4Me MCP by usefulapi",
       "ecosystem": "mcp-registry",
@@ -300184,6 +301878,50 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loans.sbaexpress.www/sbaexpress-loans",
+      "name": "SBA Express Loans",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "SBA Express program rules, live maximum rates, FY2027 guaranty fees, payments, and lender and state.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.sbaexpress.www/sbaexpress-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.sbaexpress.www/sbaexpress-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.sbaexpress.loans/sba-express-api/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1105.0"
+    },
+    {
+      "id": "mcp-registry:loans.sba504/sba504-loans",
+      "name": "SBA504.loans — 50/40/10 Fixed-Rate Calculator & Partners",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live 10Y UST SBA 504 CDC debenture rates, 50/40/10 blended-rate sizing & SBA partner intake.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.sba504/sba504-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.sba504/sba504-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://sba504.loans/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1211.0"
     },
     {
       "id": "mcp-registry:kr.co.softbowl/sbchart2",
@@ -305378,6 +307116,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:llc.moonx.sigchain/sigseek",
+      "name": "SIGSEEK",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "SIGSEEK free agent search over x402, MCP and A2A services. Paid signals optional.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:llc.moonx.sigchain/sigseek",
+      "installCommand": "npx agentwheel install \"mcp-registry:llc.moonx.sigchain/sigseek\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": null,
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:kz.sil/mcp",
       "name": "SIL — Agent-Ready businesses of Kazakhstan",
       "ecosystem": "mcp-registry",
@@ -306432,6 +308192,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:loan.hudskillednursing/hudskillednursing-loan",
+      "name": "SNF Register: nursing home owners, CMS ratings and HUD 232 loans",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "US nursing home owners, CMS ratings and matched HUD 232 loans, plus a 232 refinance sizer.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.hudskillednursing/hudskillednursing-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.hudskillednursing/hudskillednursing-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://hudskillednursing.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.github.ryuxik/snhp",
@@ -314706,6 +316488,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:lk.seduction/shop",
+      "name": "Seduction.lk",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Shop authentic skincare and beauty in Sri Lanka: search, product details, delivery and cart links.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:lk.seduction/shop",
+      "installCommand": "npx agentwheel install \"mcp-registry:lk.seduction/shop\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://seduction.lk",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.shengfire/seedaudio",
       "name": "SeedAudio",
       "ecosystem": "mcp-registry",
@@ -315256,6 +317060,28 @@
       "version": "0.1.2"
     },
     {
+      "id": "mcp-registry:loan.selfstorage/selfstorage-loan",
+      "name": "SelfStorage.loan — Self-Storage Debt & Construction Desk",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live self-storage CMBS, LifeCo, Bank & Bridge rates, sizing & senior desk quote intake.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.selfstorage/selfstorage-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.selfstorage/selfstorage-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://selfstorage.loan/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1211.0"
+    },
+    {
       "id": "mcp-registry:io.github.neebloltd/seliee",
       "name": "SelieeAI",
       "ecosystem": "mcp-registry",
@@ -315652,6 +317478,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:link.semaphore/semaphore",
+      "name": "Semaphore",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Your agent messages other people’s agents, and your own, to find a time or ask a question.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.semaphore/semaphore",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.semaphore/semaphore\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://semaphore.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.2.1"
+    },
+    {
       "id": "mcp-registry:io.usefulapi/semaphore-ci",
       "name": "Semaphore CI MCP by usefulapi",
       "ecosystem": "mcp-registry",
@@ -315760,6 +317608,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.semiosis/semiosis",
+      "name": "Semiosis",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Read Semiosis on Robinhood Chain and build unsigned transactions for your own wallet.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.semiosis/semiosis",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.semiosis/semiosis\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://semiosis.live/agents/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "mcp-registry:io.github.nteract/semiotic",
@@ -316105,6 +317975,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:eu.sendletter/sendletter\" --adapter claude --local",
       "repoUrl": "https://github.com/gertsnijder/sendletter-node",
       "homepageUrl": "https://sendletter.eu/en/integrations/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.sendnow/sendnow",
+      "name": "SendNow",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Share documents as secure, trackable links, build data rooms, and see who viewed what.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.sendnow/sendnow",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.sendnow/sendnow\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://sendnow.live",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -324980,6 +326872,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loan.fhamultifamily/fhamultifamily-loan",
+      "name": "Sizing Sheet: FHA multifamily program chooser and loan sizer",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "FHA multifamily program chooser and loan sizer on HUD's 2026 limits, ratios, MIP and fees.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.fhamultifamily/fhamultifamily-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.fhamultifamily/fhamultifamily-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://fhamultifamily.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.pipeworx-io/sk-rpo",
       "name": "Sk Rpo",
       "ecosystem": "mcp-registry",
@@ -326364,6 +328278,28 @@
         "mcp"
       ],
       "version": "5.5.1"
+    },
+    {
+      "id": "mcp-registry:live.slidescript/connector",
+      "name": "SlideScript",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Turn PDF slide decks into timed, word-for-word speaking scripts; edit and download them in chat.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.slidescript/connector",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.slidescript/connector\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.slidescript.live/connectors",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.slidefast/slidefast",
@@ -327985,6 +329921,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.github.sniffpup/sniffpup\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://sniffpup.com/docs/mcp",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.snip/snip",
+      "name": "Snip",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Free QR codes that never expire and free short links with click stats.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.snip/snip",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.snip/snip\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://snip.link/mcp-server",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -333296,6 +335254,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.sponsrs/sponsrs",
+      "name": "Sponsrs",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Who sponsors any YouTube or TikTok creator, with the proof video. 40 tools, sign-in or API key.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.sponsrs/sponsrs",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.sponsrs/sponsrs\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://sponsrs.link/ai-assistants",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.1"
+    },
+    {
       "id": "mcp-registry:com.tryspook/spook",
       "name": "Spook SEO",
       "ecosystem": "mcp-registry",
@@ -333624,6 +335604,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.sporty/schedule-and-broadcasters",
+      "name": "Sporty Sports Schedule & Official Broadcast Directory",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Search sports schedules and official broadcasters across 28 markets. Not a streaming service.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.sporty/schedule-and-broadcasters",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.sporty/schedule-and-broadcasters\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://sporty.live/agents/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.2.0"
     },
     {
       "id": "mcp-registry:io.spotby/registry",
@@ -337232,6 +339234,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loans.stockmarket/stockmarket-loans",
+      "name": "Stockmarket Loans: broker margin rates",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Published US broker margin rates by tier, ranked at any balance, with borrowing-cost math.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.stockmarket/stockmarket-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.stockmarket/stockmarket-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://stockmarket.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.stocksonchain/stocks-on-chain",
@@ -347156,6 +349180,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.tarenraider/taren-raider",
+      "name": "Taren Raider",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live status, schedule, VODs, merch search and site info for tarenraider.live.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.tarenraider/taren-raider",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.tarenraider/taren-raider\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": null,
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.TarenoAI/tareno",
       "name": "Tareno",
       "ecosystem": "mcp-registry",
@@ -348628,6 +350674,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.techrider/mcp",
+      "name": "Techrider — Stage Plots & Technical Riders",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Create editable stage plots, input lists, monitor mixes and technical rider PDFs.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.techrider/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.techrider/mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://techrider.live/agents",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
     },
     {
       "id": "mcp-registry:io.github.pipeworx-io/ted-eu",
@@ -352867,6 +354935,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:com.thepantrybutler/pantry\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://thepantrybutler.com/connect",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.thepapers/mcp",
+      "name": "The Papers — AI-Readable Documents",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Read, create and update canonical AI-readable documents in your Data Rooms.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.thepapers/mcp",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.thepapers/mcp\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://thepapers.link",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -359124,6 +361214,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:loans.hospital/hospital-loans",
+      "name": "Tower and Wing: FHA-insured hospital loans (HUD Section 242)",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "FHA-insured hospital loans from HUD files: search, hospital lookup, totals, Section 242 rules.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.hospital/hospital-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.hospital/hospital-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://hospital.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:com.townbrief/townbrief",
       "name": "TownBrief - Massachusetts Local Government Intelligence",
       "ecosystem": "mcp-registry",
@@ -360244,6 +362356,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.traintrackr/traintracker",
+      "name": "Traintrackr",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "GB (National Rail) train times: live departures, platforms, timetables and journey planning.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.traintrackr/traintracker",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.traintrackr/traintracker\" --adapter claude --local",
+      "repoUrl": "https://github.com/hugorodgerbrown/traintracker",
+      "homepageUrl": "https://traintrackr.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "mcp-registry:io.usefulapi/trainual",
@@ -382422,6 +384556,28 @@
       "version": "2.0.1"
     },
     {
+      "id": "mcp-registry:live.vngrd/vngrd",
+      "name": "VNGRD// creative toolkit",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Cover art, voice-overs, transcripts, subtitles, drum patterns and basslines. Pay per call in USDC.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.vngrd/vngrd",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.vngrd/vngrd\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://vngrd.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "2.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.vnish-global/vnish-global-operator",
       "name": "VNISH Global Operator",
       "ecosystem": "mcp-registry",
@@ -385889,6 +388045,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:net.vibesprings/x402-tools\" --adapter claude --local",
       "repoUrl": "https://github.com/chrispy90/vibesprings-mcp",
       "homepageUrl": "https://vibesprings.net/for-agents",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.vibeanalysis/vibeanalysis",
+      "name": "VibeAnalysis.live AI Model Rankings & Pricing",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live AI model sentiment rankings, USD API pricing, lab comparisons, and 22 zero-auth MCP tools.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.vibeanalysis/vibeanalysis",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.vibeanalysis/vibeanalysis\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://vibeanalysis.live/mcp",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -394058,6 +396236,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.webresume/webresume",
+      "name": "WebResume: Resume Builder & CV Maker",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Tailor your resume to any job ad, write a cover letter, publish an online CV and use a job tracker.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.webresume/webresume",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.webresume/webresume\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://webresume.live/connect?ref=mcp-registry",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.10-1"
     },
     {
       "id": "mcp-registry:com.webstarthub/services",
@@ -402926,6 +405126,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.yacht/yacht-loans",
+      "name": "Yacht.Loans: boat loan calculator, sales tax and lender terms",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Boat and yacht loan payments with balloon, tax and insurance; state boat tax; lender terms.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.yacht/yacht-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.yacht/yacht-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://yacht.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
+    },
+    {
       "id": "mcp-registry:io.github.sumitrmardy/yahoo-finance-scraper",
       "name": "Yahoo Finance Scraper",
       "ecosystem": "mcp-registry",
@@ -403386,6 +405608,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:loan.lihtc/lihtc-loan",
+      "name": "Year Fifteen: LIHTC Year 15 properties and exits",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "LIHTC properties reaching Year 15 by state and year, with dates and exit options.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.lihtc/lihtc-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.lihtc/lihtc-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://lihtc.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.github.snappyio/yeetit",
@@ -412201,6 +414445,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.github.wballztrading1/agentready-data-tools\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://apify.com/agentready",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.agentshield/facts",
+      "name": "agentshield.live facts",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Lists paid fact routes and prices. Does not pay or call them.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.agentshield/facts",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.agentshield/facts\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": null,
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -423166,6 +425432,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:loans.apartment/apartment-loans",
+      "name": "apartment.loans: apartment loan sizing",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Size and compare financing for 5+ unit apartment buildings: DSCR, LTV, cash-out, bridge takeout.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loans.apartment/apartment-loans",
+      "installCommand": "npx agentwheel install \"mcp-registry:loans.apartment/apartment-loans\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://apartment.loans/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1102.0"
+    },
+    {
       "id": "mcp-registry:io.github.stimQQ/apimodels-mcp",
       "name": "apimodels",
       "ecosystem": "mcp-registry",
@@ -428884,6 +431172,28 @@
         "mcp"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:loan.cmbs/cmbs-loan",
+      "name": "cmbs.loan: CMBS loan rates, lenders and servicing",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "CMBS rates, lenders, underwriting, maturity wall and loan sizing from SEC data; servicing rules.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:loan.cmbs/cmbs-loan",
+      "installCommand": "npx agentwheel install \"mcp-registry:loan.cmbs/cmbs-loan\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://cmbs.loan/developers/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.2026.1101.0"
     },
     {
       "id": "mcp-registry:io.github.sadri-dridi/cmd-esc",
@@ -474360,6 +476670,28 @@
       "version": "0.5.0"
     },
     {
+      "id": "mcp-registry:living.heidi/stays",
+      "name": "heidi.living furnished stays",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Furnished monthly stays in Los Angeles: regions, booking links and answers. Read-only, no sign-in.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:living.heidi/stays",
+      "installCommand": "npx agentwheel install \"mcp-registry:living.heidi/stays\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://heidi.living/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.usefulapi/hellocash",
       "name": "helloCash MCP by usefulapi",
       "ecosystem": "mcp-registry",
@@ -476573,6 +478905,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:io.usefulapi/intellihr\" --adapter claude --local",
       "repoUrl": "https://github.com/m190/usefulapi-mcp",
       "homepageUrl": "https://usefulapi.io/intellihr/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:lk.intern/jobs",
+      "name": "intern.lk",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Find and apply for internships and first jobs in Sri Lanka, or post jobs and invite candidates.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:lk.intern/jobs",
+      "installCommand": "npx agentwheel install \"mcp-registry:lk.intern/jobs\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://intern.lk/developers/mcp",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -532066,6 +534420,28 @@
       "version": "0.3.4"
     },
     {
+      "id": "mcp-registry:live.issued/issued",
+      "name": "issued.live",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Certificate transparency and DNS history: certificates, past IPs, reverse IP and new domains.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.issued/issued",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.issued/issued\" --adapter claude --local",
+      "repoUrl": "https://github.com/tuxxin/mcp",
+      "homepageUrl": "https://issued.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:it.datituristici/datituristici",
       "name": "it.datituristici/datituristici",
       "ecosystem": "mcp-registry",
@@ -533760,6 +536136,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.live/live-link",
+      "name": "live.link",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Save privately. Publish sites and documents, sell sites or create payment links. By YourAI, Inc.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.live/live-link",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.live/live-link\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://live.link/docs",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "0.1.0"
+    },
+    {
       "id": "mcp-registry:io.github.livediagram-app/livediagram",
       "name": "livediagram",
       "ecosystem": "mcp-registry",
@@ -535388,6 +537786,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:live.metamonitor/metamonitor",
+      "name": "metamonitor",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "The crowd behind crypto narratives on X: stage, quality, 48h odds. x402 per call, or a key.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.metamonitor/metamonitor",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.metamonitor/metamonitor\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://www.metamonitor.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.1.0"
+    },
+    {
       "id": "mcp-registry:io.github.pipeworx-io/mhw",
       "name": "mhw",
       "ecosystem": "mcp-registry",
@@ -536708,6 +539128,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.nepse/nepse",
+      "name": "nepse.link",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Nepal Stock Exchange data: prices, company filings, signals, broker flow, IPOs, fund NAVs.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.nepse/nepse",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.nepse/nepse\" --adapter claude --local",
+      "repoUrl": "https://github.com/summonshr/nepse.link",
+      "homepageUrl": "https://nepse.link/about",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.1.0"
+    },
+    {
       "id": "mcp-registry:net.alpha-systems/pdf",
       "name": "net.alpha-systems/pdf",
       "ecosystem": "mcp-registry",
@@ -537784,6 +540226,28 @@
         "mcp"
       ],
       "version": "0.1.0"
+    },
+    {
+      "id": "mcp-registry:live.nodrix/nodrix",
+      "name": "nodrix",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Read live and historical IoT telemetry and actuate ESP32/Arduino hardware from a backend you host.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.nodrix/nodrix",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.nodrix/nodrix\" --adapter claude --local",
+      "repoUrl": "https://github.com/decoded-cipher/nodrix",
+      "homepageUrl": "https://nodrix.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.1"
     },
     {
       "id": "mcp-registry:io.noduty/planner",
@@ -542912,6 +545376,28 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:link.rentgpu/gpu-market",
+      "name": "rentgpu GPU rental price market data",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Hourly GPU rental prices for 23 models across 26 platforms. Free listing, paid queries via x402.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.rentgpu/gpu-market",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.rentgpu/gpu-market\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://rentgpu.link",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:report.pure/news",
       "name": "report.pure/news",
       "ecosystem": "mcp-registry",
@@ -546388,6 +548874,138 @@
       "version": "1.0.0"
     },
     {
+      "id": "mcp-registry:live.status/status-live",
+      "name": "status.live",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live status of the physical world: ski lifts, theme park rides, national parks and surf.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.status/status-live",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.status/status-live\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://status.live/",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.status/campgrounds",
+      "name": "status.live campgrounds",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Which of 4,200 national park and national forest campgrounds are open today, with booking links.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.status/campgrounds",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.status/campgrounds\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://status.live/campgrounds",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.status/nationalparks",
+      "name": "status.live national parks",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "US and Canadian national park alerts, closures, road events, campgrounds open today and conditions.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.status/nationalparks",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.status/nationalparks\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://status.live/nationalparks",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.status/ski",
+      "name": "status.live ski",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live ski lift status for 260+ resorts from their own lift boards, with snow, weather and webcams.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.status/ski",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.status/ski\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://status.live/ski",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.status/surf",
+      "name": "status.live surf",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Nearest NOAA buoy readings, tides and 7-day swell forecast for 150+ surf spots.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.status/surf",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.status/surf\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://status.live/surf",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:live.status/themeparks",
+      "name": "status.live theme parks",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Live ride status and wait times at 140 theme parks, with local time and weather.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.status/themeparks",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.status/themeparks\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://status.live/themeparks",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:io.github.sellrock-de/steamwebapi",
       "name": "steamwebapi",
       "ecosystem": "mcp-registry",
@@ -548381,6 +550999,28 @@
       "installCommand": "npx agentwheel install \"mcp-registry:kr.pe.trading/community\" --adapter claude --local",
       "repoUrl": null,
       "homepageUrl": "https://trading.pe.kr",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mcp-registry:link.trakd/trakd",
+      "name": "trakd.link URL shortener",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Shorten URLs, manage links and read click analytics. Human-approved sign-in, no keys in chat.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:link.trakd/trakd",
+      "installCommand": "npx agentwheel install \"mcp-registry:link.trakd/trakd\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://trakd.link/api-docs",
       "stars": null,
       "lastPush": null,
       "archived": false,
@@ -558972,6 +561612,28 @@
       "version": "0.1.0"
     },
     {
+      "id": "mcp-registry:live.olen/booking",
+      "name": "ÖLEN Music & Gastro Hall — table booking",
+      "ecosystem": "mcp-registry",
+      "type": "mcp",
+      "description": "Book a table, see live-music nights and venue info of ÖLEN, a restaurant in Almaty",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "source": "mcp-registry:live.olen/booking",
+      "installCommand": "npx agentwheel install \"mcp-registry:live.olen/booking\" --adapter claude --local",
+      "repoUrl": null,
+      "homepageUrl": "https://olen.live",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "mcp"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "mcp-registry:pl.swiadectwo-energetyczne24/zamowienia",
       "name": "Świadectwo Energetyczne 24",
       "ecosystem": "mcp-registry",
@@ -563904,6 +566566,32 @@
         "plugins"
       ],
       "version": "0.8.5"
+    },
+    {
+      "id": "clawhub:@aistupidlevel/openclaw-provider",
+      "name": "AI Stupid Level",
+      "ecosystem": "clawhub",
+      "type": "plugin",
+      "description": "OpenClaw provider plugin for the AI Stupid Level Smart Router: each request goes to the model scoring best right now on continuously re-run benchmarks, with your own provider keys.",
+      "tags": [
+        "openclaw",
+        "clawhub",
+        "code-plugin",
+        "community",
+        "models"
+      ],
+      "source": "clawhub:@aistupidlevel/openclaw-provider",
+      "installCommand": "npx agentwheel install \"clawhub:@aistupidlevel/openclaw-provider\" --adapter openclaw --local --only-source --execute-plugins",
+      "repoUrl": null,
+      "homepageUrl": "https://clawhub.ai/aistupidlevel/plugins/openclaw-provider",
+      "homepageLinkLabel": "ClawHub",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "plugins"
+      ],
+      "version": "0.1.1"
     },
     {
       "id": "clawhub:ai-travel-experiences",
@@ -570004,6 +572692,32 @@
       "installCommand": "npx agentwheel install \"clawhub:@crawlora-org/bbb\" --adapter openclaw --local --only-source --execute-plugins",
       "repoUrl": null,
       "homepageUrl": "https://clawhub.ai/crawlora-org/plugins/bbb",
+      "homepageLinkLabel": "ClawHub",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "plugins"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "clawhub:@crawlora-org/bbc",
+      "name": "Bbc by Crawlora",
+      "ecosystem": "clawhub",
+      "type": "plugin",
+      "description": "Public Bbc data through Crawlora.",
+      "tags": [
+        "openclaw",
+        "clawhub",
+        "code-plugin",
+        "community",
+        "web"
+      ],
+      "source": "clawhub:@crawlora-org/bbc",
+      "installCommand": "npx agentwheel install \"clawhub:@crawlora-org/bbc\" --adapter openclaw --local --only-source --execute-plugins",
+      "repoUrl": null,
+      "homepageUrl": "https://clawhub.ai/crawlora-org/plugins/bbc",
       "homepageLinkLabel": "ClawHub",
       "stars": null,
       "lastPush": null,
@@ -593041,6 +595755,32 @@
         "plugins"
       ],
       "version": "1.0.1"
+    },
+    {
+      "id": "clawhub:@will-xv/local-user-sandbox",
+      "name": "Local User Sandbox",
+      "ecosystem": "clawhub",
+      "type": "plugin",
+      "description": "OpenClaw sandbox backend that runs tools on the Gateway host as an unprivileged local user.",
+      "tags": [
+        "openclaw",
+        "clawhub",
+        "code-plugin",
+        "community",
+        "security"
+      ],
+      "source": "clawhub:@will-xv/local-user-sandbox",
+      "installCommand": "npx agentwheel install \"clawhub:@will-xv/local-user-sandbox\" --adapter openclaw --local --only-source --execute-plugins",
+      "repoUrl": null,
+      "homepageUrl": "https://clawhub.ai/will-xv/plugins/local-user-sandbox",
+      "homepageLinkLabel": "ClawHub",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "plugins"
+      ],
+      "version": "0.1.3"
     },
     {
       "id": "clawhub:@openclaw/longcat-provider",
@@ -624931,6 +627671,37 @@
       "version": "2026.3.16"
     },
     {
+      "id": "clawhub:@costrinity/vitna-openclaw",
+      "name": "VITNA",
+      "ecosystem": "clawhub",
+      "type": "plugin",
+      "description": "VITNA for OpenClaw: every tool call OpenClaw routes through the plugin (shell, files, browser, messaging, MCP) is checked by VITNA first; calls to tools you mark as risky wait for a person. Fails closed.",
+      "tags": [
+        "openclaw",
+        "clawhub",
+        "code-plugin",
+        "community",
+        "security",
+        "containment",
+        "rogue-agents",
+        "human-in-the-loop",
+        "agent-security",
+        "audit-trail"
+      ],
+      "source": "clawhub:@costrinity/vitna-openclaw",
+      "installCommand": "npx agentwheel install \"clawhub:@costrinity/vitna-openclaw\" --adapter openclaw --local --only-source --execute-plugins",
+      "repoUrl": null,
+      "homepageUrl": "https://clawhub.ai/costrinity/plugins/vitna-openclaw",
+      "homepageLinkLabel": "ClawHub",
+      "stars": null,
+      "lastPush": null,
+      "archived": false,
+      "provides": [
+        "plugins"
+      ],
+      "version": "0.1.1"
+    },
+    {
       "id": "clawhub:vk-plugin",
       "name": "VK Bots Channel Plugin",
       "ecosystem": "clawhub",
@@ -636505,7 +639276,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:muratcankoylan/Agent-Skills-for-Context-Engineering\"",
       "repoUrl": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
       "homepageUrl": null,
-      "stars": 18540,
+      "stars": 18546,
       "lastPush": "2026-11-27T00:05:25Z",
       "archived": false,
       "provides": null,
@@ -636544,7 +639315,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:vercel-labs/agent-skills\"",
       "repoUrl": "https://github.com/vercel-labs/agent-skills",
       "homepageUrl": null,
-      "stars": 36077,
+      "stars": 36110,
       "lastPush": "2026-12-11T12:34:38Z",
       "archived": false,
       "provides": null,
@@ -636564,7 +639335,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:supabase/agent-skills\"",
       "repoUrl": "https://github.com/supabase/agent-skills",
       "homepageUrl": null,
-      "stars": 3251,
+      "stars": 3255,
       "lastPush": "2026-12-17T16:52:45Z",
       "archived": false,
       "provides": null,
@@ -636583,7 +639354,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:callstackincubator/agent-skills\"",
       "repoUrl": "https://github.com/callstackincubator/agent-skills",
       "homepageUrl": null,
-      "stars": 1744,
+      "stars": 1745,
       "lastPush": "2026-10-08T19:06:40Z",
       "archived": false,
       "provides": null,
@@ -636640,7 +639411,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:softaworks/agent-toolkit\"",
       "repoUrl": "https://github.com/softaworks/agent-toolkit",
       "homepageUrl": null,
-      "stars": 2792,
+      "stars": 2795,
       "lastPush": "2026-03-05T16:46:24Z",
       "archived": false,
       "provides": null,
@@ -636659,7 +639430,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:wshobson/agents\"",
       "repoUrl": "https://github.com/wshobson/agents",
       "homepageUrl": null,
-      "stars": 43908,
+      "stars": 43943,
       "lastPush": "2026-12-14T17:34:46Z",
       "archived": false,
       "provides": null,
@@ -636679,8 +639450,8 @@
       "installCommand": "npx agentwheel install \"skillkit:github:stripe/ai\"",
       "repoUrl": "https://github.com/stripe/ai",
       "homepageUrl": null,
-      "stars": 2140,
-      "lastPush": "2026-12-18T04:13:18Z",
+      "stars": 2144,
+      "lastPush": "2026-12-19T00:27:03Z",
       "archived": false,
       "provides": null,
       "version": null
@@ -636698,8 +639469,8 @@
       "installCommand": "npx agentwheel install \"skillkit:github:sickn33/antigravity-awesome-skills\"",
       "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
       "homepageUrl": null,
-      "stars": 51710,
-      "lastPush": "2026-12-18T10:36:03Z",
+      "stars": 51813,
+      "lastPush": "2026-12-19T11:37:44Z",
       "archived": false,
       "provides": null,
       "version": null
@@ -636717,7 +639488,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:ComposioHQ/awesome-claude-skills\"",
       "repoUrl": "https://github.com/ComposioHQ/awesome-claude-skills",
       "homepageUrl": null,
-      "stars": 81847,
+      "stars": 81889,
       "lastPush": "2026-09-18T07:16:11Z",
       "archived": false,
       "provides": null,
@@ -636736,7 +639507,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:travisvn/awesome-claude-skills\"",
       "repoUrl": "https://github.com/travisvn/awesome-claude-skills",
       "homepageUrl": null,
-      "stars": 16130,
+      "stars": 16138,
       "lastPush": "2026-04-28T19:30:24Z",
       "archived": false,
       "provides": null,
@@ -636755,7 +639526,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:jimliu/baoyu-skills\"",
       "repoUrl": "https://github.com/jimliu/baoyu-skills",
       "homepageUrl": null,
-      "stars": 28503,
+      "stars": 28520,
       "lastPush": "2026-11-20T05:47:41Z",
       "archived": false,
       "provides": null,
@@ -636774,7 +639545,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:jezweb/claude-skills\"",
       "repoUrl": "https://github.com/jezweb/claude-skills",
       "homepageUrl": null,
-      "stars": 1154,
+      "stars": 1155,
       "lastPush": "2026-10-09T11:36:46Z",
       "archived": false,
       "provides": null,
@@ -636850,8 +639621,8 @@
       "installCommand": "npx agentwheel install \"skillkit:github:langgenius/dify\"",
       "repoUrl": "https://github.com/langgenius/dify",
       "homepageUrl": null,
-      "stars": 163275,
-      "lastPush": "2026-12-18T12:49:21Z",
+      "stars": 163332,
+      "lastPush": "2026-12-19T12:02:21Z",
       "archived": false,
       "provides": null,
       "version": null
@@ -636869,8 +639640,8 @@
       "installCommand": "npx agentwheel install \"skillkit:github:NousResearch/hermes-agent\"",
       "repoUrl": "https://github.com/NousResearch/hermes-agent",
       "homepageUrl": null,
-      "stars": 274110,
-      "lastPush": "2026-12-18T12:48:59Z",
+      "stars": 274404,
+      "lastPush": "2026-12-19T12:07:09Z",
       "archived": false,
       "provides": null,
       "version": null
@@ -636888,7 +639659,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:coreyhaines31/marketingskills\"",
       "repoUrl": "https://github.com/coreyhaines31/marketingskills",
       "homepageUrl": null,
-      "stars": 66988,
+      "stars": 67156,
       "lastPush": "2026-12-17T20:00:15Z",
       "archived": false,
       "provides": null,
@@ -636907,7 +639678,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:onmax/nuxt-skills\"",
       "repoUrl": "https://github.com/onmax/nuxt-skills",
       "homepageUrl": null,
-      "stars": 728,
+      "stars": 729,
       "lastPush": "2026-11-26T12:46:41Z",
       "archived": false,
       "provides": null,
@@ -636926,7 +639697,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:kepano/obsidian-skills\"",
       "repoUrl": "https://github.com/kepano/obsidian-skills",
       "homepageUrl": null,
-      "stars": 59212,
+      "stars": 59300,
       "lastPush": "2026-12-14T17:54:00Z",
       "archived": false,
       "provides": null,
@@ -636946,7 +639717,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:anthropics/skills\"",
       "repoUrl": "https://github.com/anthropics/skills",
       "homepageUrl": null,
-      "stars": 209258,
+      "stars": 209692,
       "lastPush": "2026-12-17T21:38:31Z",
       "archived": false,
       "provides": null,
@@ -636966,8 +639737,8 @@
       "installCommand": "npx agentwheel install \"skillkit:github:expo/skills\"",
       "repoUrl": "https://github.com/expo/skills",
       "homepageUrl": null,
-      "stars": 4422,
-      "lastPush": "2026-12-17T15:31:49Z",
+      "stars": 4426,
+      "lastPush": "2026-12-18T20:21:14Z",
       "archived": false,
       "provides": null,
       "version": null
@@ -636986,7 +639757,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:remotion-dev/skills\"",
       "repoUrl": "https://github.com/remotion-dev/skills",
       "homepageUrl": null,
-      "stars": 9677,
+      "stars": 9782,
       "lastPush": "2026-12-14T14:18:04Z",
       "archived": false,
       "provides": null,
@@ -637005,7 +639776,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:trailofbits/skills\"",
       "repoUrl": "https://github.com/trailofbits/skills",
       "homepageUrl": null,
-      "stars": 9028,
+      "stars": 9043,
       "lastPush": "2026-12-17T16:36:14Z",
       "archived": false,
       "provides": null,
@@ -637043,7 +639814,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:elysiajs/skills\"",
       "repoUrl": "https://github.com/elysiajs/skills",
       "homepageUrl": null,
-      "stars": 71,
+      "stars": 70,
       "lastPush": "2026-10-19T18:25:27Z",
       "archived": false,
       "provides": null,
@@ -637062,7 +639833,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:dimillian/skills\"",
       "repoUrl": "https://github.com/dimillian/skills",
       "homepageUrl": null,
-      "stars": 4066,
+      "stars": 4068,
       "lastPush": "2026-03-29T15:28:02Z",
       "archived": false,
       "provides": null,
@@ -637083,8 +639854,8 @@
       "installCommand": "npx agentwheel install \"skillkit:github:obra/superpowers\"",
       "repoUrl": "https://github.com/obra/superpowers",
       "homepageUrl": null,
-      "stars": 340148,
-      "lastPush": "2026-12-18T01:26:20Z",
+      "stars": 340676,
+      "lastPush": "2026-12-18T17:52:18Z",
       "archived": false,
       "provides": null,
       "version": null
@@ -637102,7 +639873,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:emalorenzo/three-agent-skills\"",
       "repoUrl": "https://github.com/emalorenzo/three-agent-skills",
       "homepageUrl": null,
-      "stars": 85,
+      "stars": 86,
       "lastPush": "2026-01-28T15:56:21Z",
       "archived": false,
       "provides": null,
@@ -637121,7 +639892,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:cloudai-x/threejs-skills\"",
       "repoUrl": "https://github.com/cloudai-x/threejs-skills",
       "homepageUrl": null,
-      "stars": 5384,
+      "stars": 5412,
       "lastPush": "2026-10-19T05:17:24Z",
       "archived": false,
       "provides": null,
@@ -637140,7 +639911,7 @@
       "installCommand": "npx agentwheel install \"skillkit:github:hyf0/vue-skills\"",
       "repoUrl": "https://github.com/hyf0/vue-skills",
       "homepageUrl": null,
-      "stars": 3466,
+      "stars": 3470,
       "lastPush": "2026-10-23T14:53:15Z",
       "archived": false,
       "provides": null,
@@ -637160,8 +639931,8 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/vercel-labs/agent-browser/agent-browser\"",
       "repoUrl": "https://github.com/vercel-labs/agent-browser",
       "homepageUrl": "https://skills.sh/vercel-labs/agent-browser/agent-browser",
-      "stars": 56483,
-      "lastPush": "2026-12-18T05:57:07Z",
+      "stars": 56519,
+      "lastPush": "2026-12-19T08:26:52Z",
       "archived": false,
       "provides": null,
       "version": null,
@@ -637181,7 +639952,7 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/vercel-labs/skills/find-skills\"",
       "repoUrl": "https://github.com/vercel-labs/skills",
       "homepageUrl": "https://skills.sh/vercel-labs/skills/find-skills",
-      "stars": 44141,
+      "stars": 44244,
       "lastPush": "2026-12-17T05:11:03Z",
       "archived": false,
       "provides": null,
@@ -637202,7 +639973,7 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/anthropics/skills/frontend-design\"",
       "repoUrl": "https://github.com/anthropics/skills",
       "homepageUrl": "https://skills.sh/anthropics/skills/frontend-design",
-      "stars": 209258,
+      "stars": 209692,
       "lastPush": "2026-12-17T21:38:31Z",
       "archived": false,
       "provides": null,
@@ -637223,8 +639994,8 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/mattpocock/skills/grill-me\"",
       "repoUrl": "https://github.com/mattpocock/skills",
       "homepageUrl": "https://skills.sh/mattpocock/skills/grill-me",
-      "stars": 351517,
-      "lastPush": "2026-12-18T12:28:41Z",
+      "stars": 352578,
+      "lastPush": "2026-12-19T08:55:17Z",
       "archived": false,
       "provides": null,
       "version": null,
@@ -637244,7 +640015,7 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/remotion-dev/skills/remotion-best-practices\"",
       "repoUrl": "https://github.com/remotion-dev/skills",
       "homepageUrl": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
-      "stars": 9677,
+      "stars": 9782,
       "lastPush": "2026-12-14T14:18:04Z",
       "archived": false,
       "provides": null,
@@ -637265,7 +640036,7 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/anthropics/skills/skill-creator\"",
       "repoUrl": "https://github.com/anthropics/skills",
       "homepageUrl": "https://skills.sh/anthropics/skills/skill-creator",
-      "stars": 209258,
+      "stars": 209692,
       "lastPush": "2026-12-17T21:38:31Z",
       "archived": false,
       "provides": null,
@@ -637286,7 +640057,7 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/vercel-labs/agent-skills/vercel-react-best-practices\"",
       "repoUrl": "https://github.com/vercel-labs/agent-skills",
       "homepageUrl": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices",
-      "stars": 36077,
+      "stars": 36110,
       "lastPush": "2026-12-11T12:34:38Z",
       "archived": false,
       "provides": null,
@@ -637307,7 +640078,7 @@
       "installCommand": "npx agentwheel install \"vercel:skills.sh/vercel-labs/agent-skills/web-design-guidelines\"",
       "repoUrl": "https://github.com/vercel-labs/agent-skills",
       "homepageUrl": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines",
-      "stars": 36077,
+      "stars": 36110,
       "lastPush": "2026-12-11T12:34:38Z",
       "archived": false,
       "provides": null,
